@@ -1,0 +1,17 @@
+{
+  "model": "dream",
+  "alg": "vanilla",
+  "dataset": "gsm8k",
+  "n": 2,
+  "correct": 2,
+  "accuracy": 1.0,
+  "tokens_per_forward": 0.1337890625,
+  "tokens_per_second": 1.4678533446417887,
+  "steps": 512.0,
+  "mean_gen_seconds": 46.60887520504184,
+  "mean_e2e_seconds": 46.62343578226864,
+  "p50_e2e_seconds": 46.62343578226864,
+  "p95_e2e_seconds": 46.812661789776755,
+  "total_generation_seconds": 93.21775041008368,
+  "config": {}
+}

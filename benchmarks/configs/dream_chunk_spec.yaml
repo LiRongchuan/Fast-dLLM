@@ -1,0 +1,30 @@
+# dream_chunk_spec.yaml - CP-spec (SGLang chunk_spec.py) on Dream.
+#
+# Port of SGLang-0.5.6 algorithm/chunk_spec.py: decisions above `tau` are
+# verified level by level, low decisions are cut into changepoint clusters and
+# cross-validated.  Defaults match that file (tau=0.95, chunk=1, cp=1.0,
+# floor=0.9, promote=1.0, cap=16).
+#
+# Dream-Instruct protocol (same as the other Dream decoders): fill the whole
+# 512-token canvas, dual cache, 512/32 budget.
+# HumanEval (same algo): --threshold 0.9955 is unused by chunk-spec; use
+#   --add-bos --eos-policy after_block and re-tune --tau if needed.
+# MBPP / MATH: pass --no-suppress-eos to match the legacy proto of the
+#   existing native/self-spec/traj-spec MBPP/MATH cells (results there were
+#   produced without EOS suppression).
+alg: chunk_spec
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+tau: 0.95
+high_chunk_size: 1
+cp_penalty: 1.0
+min_conf_ratio: 0.9
+promote_tau: 1.0
+# Absolute confidence floor for committing a low decision (0 = off, the
+# plain SGLang behaviour).  Decisions below it stay masked for later rounds.
+low_commit_threshold: 0.0
+max_batch_size: 16
+suppress_eos: true
+cache_mode: dual

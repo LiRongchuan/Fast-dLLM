@@ -1,0 +1,8 @@
+# Official unaccelerated LLaDA baseline: steps=gen_length=512, no KV cache,
+# low-confidence remasking (v1/llada/eval_gsm8k.sh "baseline").
+alg: vanilla
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 512
+cache_mode: prompt

@@ -402,7 +402,10 @@ class DreamSdpaAttention(DreamAttention):
         if past_key_value is not None:
             if dual_cache:
                 past_key, past_value = past_key_value
-                replace_indices = replace_position.nonzero(as_tuple=True)[1] 
+                # All rows replace the same block positions, so take the
+                # indices from row 0. ``nonzero(as_tuple=True)[1]`` flattens
+                # them across the batch and breaks for B > 1.
+                replace_indices = replace_position[0].nonzero(as_tuple=True)[0]
                 past_key[:, replace_indices] = key_states
                 key_states = past_key
                 past_value[:, replace_indices] = value_states

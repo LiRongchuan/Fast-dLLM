@@ -1,0 +1,13 @@
+# llada_native_top1.yaml - native confidence decoder, top-1 commits per round.
+#
+# Same Fast-dLLM dual-cache profile as llada_native.yaml, but ``threshold`` is
+# null: each round commits only the single most confident masked position.  This
+# is the step-wise greedy reference that ``self_spec`` (SSD) must reproduce
+# token for token; see benchmarks/check_self_spec_top1.py.
+alg: native
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+threshold: null
+cache_mode: dual

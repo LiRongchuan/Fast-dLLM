@@ -1,0 +1,17 @@
+# Dream self-spec = Self Speculative Decoding (SSD, paper Algorithm 1):
+# block-local greedy chain, one dual-cache warmup per block.  The committed
+# sequence is identical to the native top-1 decode (threshold=null).
+# Dream-Instruct uses the aligned protocol: full EOS suppression on GSM8K;
+# HumanEval runs with --add-bos --eos-policy after_block.
+alg: self_spec
+ranking: confidence
+gen_length: 512
+block_length: 32
+suppress_eos: true
+eos_policy: full
+max_spec_tokens: 4
+# SSD warms the dual cache once per block, i.e. refresh_interval == block.
+refresh_interval: 32
+# Fast-dLLM dual cache: keep the future-mask K/V from the block warmup and
+# replace the current block's K/V in each verification row.
+cache_mode: dual

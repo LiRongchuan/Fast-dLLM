@@ -1,0 +1,10 @@
+# Fast-dLLM LLaDA native eval profile (eval_llada.py + dual cache):
+# gen_length=512, block_length=32, steps=length/block_length=16,
+# confidence_threshold (threshold=0.9).
+alg: native
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+threshold: 0.9
+cache_mode: dual

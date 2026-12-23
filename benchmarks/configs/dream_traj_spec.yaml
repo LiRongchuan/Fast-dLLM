@@ -1,0 +1,20 @@
+# dream_traj_spec.yaml - FINAL aligned config (GSM8K).
+# traj_tau=0.9 is the paper's threshold (and is decoupled from the
+# calibrated `threshold`). One batched forward covers root + tree.
+# HumanEval (same algo) uses: --threshold 0.9955 --add-bos
+#   --eos-policy after_block --traj-tau 0.9
+# Dream traj-spec on the Fast-dLLM confidence_threshold readout,
+# same 512/32 budget, dual cache.
+alg: traj_spec
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+threshold: 0.99
+suppress_eos: true
+traj_tau: 0.9
+tree_width: 2
+tree_depth: 2
+cand_k: 3
+max_rows: 8
+cache_mode: dual

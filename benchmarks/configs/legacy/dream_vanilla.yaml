@@ -1,0 +1,9 @@
+# Official unaccelerated Dream baseline: alg=entropy, diffusion_steps=512,
+# no KV cache (v1/dream/eval_gsm8k.sh "baseline").
+alg: vanilla
+ranking: entropy
+gen_length: 512
+block_length: 32
+steps: 512
+cache_mode: prompt
+suppress_eos: true

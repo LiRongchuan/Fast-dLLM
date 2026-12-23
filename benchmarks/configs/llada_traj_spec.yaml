@@ -1,0 +1,14 @@
+# LLaDA traj-spec (confidence_threshold readout), same 512/32 budget,
+# steps=length/block_length=16, dual cache.
+alg: traj_spec
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+threshold: 0.9
+traj_tau: 0.9
+tree_width: 2
+tree_depth: 2
+cand_k: 3
+max_rows: 8
+cache_mode: dual

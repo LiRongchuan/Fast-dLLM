@@ -1,0 +1,17 @@
+{
+  "model": "llada",
+  "alg": "native",
+  "dataset": "humaneval",
+  "n": 37,
+  "correct": 21,
+  "accuracy": 0.5675675675675675,
+  "tokens_per_forward": 2.5786548192473164,
+  "tokens_per_second": 53.94609519305257,
+  "steps": 162.43243243243242,
+  "mean_gen_seconds": 7.696473891469273,
+  "mean_e2e_seconds": 7.697628765870389,
+  "p50_e2e_seconds": 8.647213079035282,
+  "p95_e2e_seconds": 10.59419412733987,
+  "total_generation_seconds": 284.7695339843631,
+  "config": {}
+}

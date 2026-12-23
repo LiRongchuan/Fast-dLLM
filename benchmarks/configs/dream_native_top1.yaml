@@ -1,0 +1,19 @@
+# dream_native_top1.yaml - native confidence decoder, top-1 commits per round.
+#
+# Same Fast-dLLM dual-cache profile as dream_native.yaml, but ``threshold`` is
+# null: instead of committing every position whose confidence clears a fixed
+# threshold, each round commits only the single most confident masked position
+# (the top-n parallel decoder with n=1).
+#
+# Dataset overrides (same protocol as the other Dream cells):
+#   GSM8K:     defaults (full EOS suppression)
+#   HumanEval: --add-bos --eos-policy after_block
+#   MBPP/MATH: --no-suppress-eos
+alg: native
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+threshold: null
+suppress_eos: true
+cache_mode: dual

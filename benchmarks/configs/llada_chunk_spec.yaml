@@ -1,0 +1,18 @@
+# LLaDA chunk-spec (CP-spec, SGLang algorithm/chunk_spec.py).
+# Same 512/32 budget, steps=length/block_length=16, dual cache.
+# Parameters mirror the SGLang defaults; tune `tau` for LLaDA if calibrating.
+alg: chunk_spec
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+tau: 0.95
+high_chunk_size: 1
+cp_penalty: 1.0
+min_conf_ratio: 0.9
+promote_tau: 1.0
+# Absolute confidence floor for committing a low decision (0 = off, the
+# plain SGLang behaviour).  Decisions below it stay masked for later rounds.
+low_commit_threshold: 0.0
+max_batch_size: 16
+cache_mode: dual

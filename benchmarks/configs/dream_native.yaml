@@ -1,0 +1,26 @@
+# dream_native.yaml - FINAL aligned config (GSM8K).
+# HumanEval (same algorithm, dataset-specific overrides):
+#   --threshold 0.9955 --add-bos --eos-policy after_block
+# The answer block is decoded exactly as in normal EOS-allowed sampling and
+# only the filler blocks are kept EOS-free, which preserves the code
+# trajectory (54.9% vs 42.1% under full suppression).
+#
+# Dream-Instruct Fast-dLLM profile (eval.py): confidence_threshold + dual cache.
+# gen_length=512, block_length=32.
+#
+# Alignment notes (reference: Fast-dLLM paper Table 2 / arXiv 2608.27514
+# Table 3, A800, GSM8K 50.6 TPS / 280.6 steps, HumanEval 52.3 / 295.0):
+# * suppress_eos keeps the Instruct checkpoint generating across the whole
+#   512-token canvas.  Without it Dream-Instruct EOS-fills the tail, so only
+#   ~118 tokens are valid and EOS blocks commit in ~2 rounds (89 forwards).
+# * threshold=0.99 (not the paper's 0.9) calibrates tokens-per-step to the
+#   reference on this readout: 0.9 -> 211 steps, 0.975 -> ~232, 0.99 -> ~271
+#   (per-document lm-eval few-shot: 281 steps at 0.99).
+alg: native
+ranking: confidence
+gen_length: 512
+block_length: 32
+steps: 16
+threshold: 0.99
+suppress_eos: true
+cache_mode: dual
